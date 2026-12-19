@@ -1,0 +1,112 @@
+
+name: Import TMDB Catalogue
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Pages to import per category"
+        required: true
+        default: "1"
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Import movies, series and anime
+        uses: actions/github-script@v7
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PAGES: ${{ inputs.pages }}
+        with:
+          script: |
+            const key = process.env.TMDB_API_KEY;
+            const base = process.env.SUPABASE_URL;
+            const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+            const pages = Math.min(5, Math.max(1, Number(process.env.PAGES) || 1));
+
+            if (!key || !base || !service) {
+              throw new Error("A required GitHub secret is missing.");
+            }
+
+            async function tmdb(path) {
+              const url = new URL("https://api.themoviedb.org/3" + path);
+              url.searchParams.set("api_key", key);
+              url.searchParams.set("language", "en-US");
+              const r = await fetch(url);
+              if (!r.ok) throw new Error("TMDB error: " + r.status);
+              return r.json();
+            }
+
+            async function save(table, rows) {
+              if (!rows.length) return;
+              const url = base.replace(/\/$/, "") +
+                "/rest/v1/" + table + "?on_conflict=tmdb_id";
+              const r = await fetch(url, {
+                method: "POST",
+                headers: {
+                  apikey: service,
+                  Authorization: "Bearer " + service,
+                  "Content-Type": "application/json",
+                  Prefer: "resolution=merge-duplicates"
+                },
+                body: JSON.stringify(rows)
+              });
+              if (!r.ok) throw new Error(table + " insert failed: " + await r.text());
+            }
+
+            const mg = await tmdb("/genre/movie/list");
+            const tg = await tmdb("/genre/tv/list");
+            const movieGenres = new Map(mg.genres.map(g => [g.id, g.name]));
+            const tvGenres = new Map(tg.genres.map(g => [g.id, g.name]));
+
+            let counts = { movies: 0, series: 0, anime: 0 };
+
+            for (const category of ["popular", "top_rated"]) {
+              for (let page = 1; page <= pages; page++) {
+                const data = await tmdb(`/movie/${category}?page=${page}`);
+                const rows = data.results.map(m => ({
+                  tmdb_id: m.id,
+                  title: m.title || "Untitled",
+                  description: m.overview || m.title || "No description",
+                  year: m.release_date ? Number(m.release_date.slice(0, 4)) || null : null,
+                  genre: (m.genre_ids || []).map(id => movieGenres.get(id)).filter(Boolean).join(", ") || "Uncategorized",
+                  rating: m.vote_average || 0,
+                  poster_url: m.poster_path ? "https://image.tmdb.org/t/p/w500" + m.poster_path : null,
+                  video_url: null,
+                  featured: false,
+                  published: true
+                }));
+                await save("movies", rows);
+                counts.movies += rows.length;
+              }
+            }
+
+            for (const kind of ["series", "anime"]) {
+              const paths = kind === "series"
+                ? ["/tv/popular", "/tv/top_rated"]
+                : ["/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc"];
+
+              for (const path of paths) {
+                for (let page = 1; page <= pages; page++) {
+                  const data = await tmdb(path + (path.includes("?") ? "&" : "?") + "page=" + page);
+                  const rows = data.results.map(s => ({
+                    tmdb_id: s.id,
+                    title: s.name || "Untitled",
+                    description: s.overview || s.name || "No description",
+                    year: s.first_air_date ? Number(s.first_air_date.slice(0, 4)) || null : null,
+                    genre: (s.genre_ids || []).map(id => tvGenres.get(id)).filter(Boolean).join(", ") || "Uncategorized",
+                    poster_url: s.poster_path ? "https://image.tmdb.org/t/p/w500" + s.poster_path : null,
+                    backdrop_url: s.backdrop_path ? "https://image.tmdb.org/t/p/w1280" + s.backdrop_path : null,
+                    rating: s.vote_average || 0,
+                    published: true
+                  }));
+                  await save("tv_shows", rows);
+                  counts[kind] += rows.length;
+                }
+              }
+            }
+
+            core.info("Import complete: " + JSON.stringify(counts));
