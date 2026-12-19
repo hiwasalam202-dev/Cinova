@@ -88,8 +88,6 @@ function poster(item) {
 
   return `background:${item.art || 'linear-gradient(145deg,#49383b,#202329)'}`;
 }
-  return `background:${item.art || 'linear-gradient(145deg,#49383b,#202329)'}`;
-}
 
 function card(item, type = 'movie') {
   const title = item.title || item.name || 'Untitled';
