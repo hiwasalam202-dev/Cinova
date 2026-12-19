@@ -1,0 +1,15 @@
+/* Append this patch to the END of your existing styles.css. */
+.catalog-section{padding-top:48px}
+.episode-picker{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.episode-picker label{display:block;color:#b9aaa7;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:9px}
+.episode-picker select{width:100%;height:42px;padding:0 12px;background:#090a0c;border:1px solid var(--line);color:#eee}
+.episode-list{display:flex;flex-direction:column;gap:8px;margin-top:13px;max-height:260px;overflow:auto}
+.episode-row{display:flex;align-items:center;gap:13px;width:100%;padding:12px;background:#17191d;border:1px solid var(--line);color:#eee;text-align:left;transition:.2s}
+.episode-row:hover{border-color:rgba(226,100,85,.65);background:#211a1c}
+.episode-number{font-family:var(--serif);font-size:21px;color:#d96a5e;min-width:25px}
+.episode-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.episode-copy b{font-size:11px;font-weight:600}
+.episode-copy small{font-size:9px;color:#85858a;line-height:1.5}
+.episode-play{color:#e36a5d;font-size:16px}
+.primary-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media(max-width:640px){.catalog-section{padding-top:36px}.episode-list{max-height:220px}}
