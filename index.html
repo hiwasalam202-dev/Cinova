@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090b">
+  <title>CINOVA — Stories worth staying for</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="noise"></div>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark">C</span><span>CINOVA</span>
+  </a>
+  <nav class="desktop-nav">
+    <a class="nav-link active" href="#home">Home</a>
+    <a class="nav-link" href="#movies-section">Movies</a>
+    <a class="nav-link" href="#series-section">Series</a>
+    <a class="nav-link" href="#anime-section">Anime</a>
+    <a class="nav-link" href="#my-list">My List</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-button" id="search-toggle" aria-label="Search">⌕</button>
+    <button class="profile-button" id="auth-open">
+      <span class="avatar" id="avatar">G</span>
+      <span id="account-label">Sign in</span>
+    </button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero" id="hero">
+    <div class="hero-backdrop"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE CINOVA COLLECTION</div>
+      <p class="hero-kicker" id="hero-kicker">A WORLD OF STORIES</p>
+      <h1 id="hero-title">Find your<br><em>next favourite.</em></h1>
+      <p class="hero-description" id="hero-description">
+        Discover remarkable films, unforgettable series and new worlds waiting to be explored.
+      </p>
+      <div class="hero-meta">
+        <span>CURATED CINEMA</span><i></i>
+        <span>YOUR NEXT STORY STARTS HERE</span>
+      </div>
+      <div class="hero-buttons">
+        <button class="primary-button" id="hero-explore">Explore collection</button>
+      </div>
+    </div>
+    <div class="hero-index">
+      <span>01</span><span class="index-rule"></span><span>03</span>
+    </div>
+    <div class="hero-bottom">
+      <span>INDEPENDENT STORIES. BIG-SCREEN FEELING.</span>
+      <span class="scroll-cue">SCROLL TO EXPLORE ↓</span>
+    </div>
+  </section>
+
+  <section class="welcome-strip">
+    <div><span class="strip-dot"></span> A BETTER WAY TO FIND YOUR NEXT STORY</div>
+    <p>Thoughtfully curated. Ready when you are.</p>
+  </section>
+
+  <section class="content-section" id="movies-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">THE COLLECTION</p>
+        <h2>Explore <em>movies.</em></h2>
+      </div>
+      <button class="text-button" id="view-all">View all</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap" id="search-wrap">
+        <input id="search-input" type="search" placeholder="Search titles, genres or directors…">
+      </div>
+      <div class="filters" id="genre-filters">
+        <button class="filter-chip selected" data-genre="All">All</button>
+        <button class="filter-chip" data-genre="Drama">Drama</button>
+        <button class="filter-chip" data-genre="Adventure">Adventure</button>
+        <button class="filter-chip" data-genre="Comedy">Comedy</button>
+        <button class="filter-chip" data-genre="Documentary">Documentary</button>
+        <button class="filter-chip" data-genre="Animation">Animation</button>
+      </div>
+    </div>
+
+    <div class="results-line">
+      <span id="results-label">A HANDPICKED SELECTION</span>
+      <span id="results-count"></span>
+    </div>
+    <div class="movie-grid" id="movie-grid"></div>
+    <div class="empty-state hidden" id="empty-state">
+      <h3>No films found</h3>
+      <p>Try another title or genre.</p>
+      <button class="secondary-button" id="clear-filters">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="content-section catalog-section" id="series-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">LONG-FORM STORIES</p>
+        <h2>Discover <em>series.</em></h2>
+      </div>
+    </div>
+    <div class="movie-grid" id="series-grid"></div>
+    <div class="empty-state hidden" id="series-empty">
+      <h3>No series yet</h3><p>Published series will appear here.</p>
+    </div>
+  </section>
+
+  <section class="content-section catalog-section" id="anime-section">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">ANIMATION & ADVENTURE</p>
+        <h2>Enter <em>anime.</em></h2>
+      </div>
+    </div>
+    <div class="movie-grid" id="anime-grid"></div>
+    <div class="empty-state hidden" id="anime-empty">
+      <h3>No anime yet</h3><p>Add anime titles to the series catalogue.</p>
+    </div>
+  </section>
+
+  <section class="membership-band">
+    <div class="band-orbit orbit-one"></div>
+    <div class="band-orbit orbit-two"></div>
+    <div class="band-copy">
+      <p class="section-kicker">YOUR CINEMA, YOUR WAY</p>
+      <h2>Keep the stories<br><em>that stay with you.</em></h2>
+      <p>Create a free account to save films and build a personal watchlist across devices.</p>
+      <button class="primary-button" id="band-signup">Create your account</button>
+    </div>
+    <div class="band-stamp">GOOD<br>STORIES<br>LIVE HERE</div>
+  </section>
+
+  <section class="content-section list-section" id="my-list">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">SAVED FOR LATER</p>
+        <h2>Your <em>watchlist.</em></h2>
+      </div>
+    </div>
+    <div class="movie-grid compact-grid" id="watchlist-grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <a class="brand footer-brand" href="#home">
+    <span class="brand-mark">C</span><span>CINOVA</span>
+  </a>
+  <p>Stories worth staying for.</p>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> CINOVA</span>
+    <span>Only content you have permission to stream.</span>
+  </div>
+</footer>
+
+<!-- TITLE DETAILS -->
+<div class="modal-backdrop hidden" id="detail-modal">
+  <div class="detail-panel">
+    <button class="close-button" data-close="detail-modal" aria-label="Close">×</button>
+    <div class="detail-art" id="detail-art">
+      <div class="detail-art-shade"></div>
+      <span class="detail-art-wordmark">CINOVA<br><i>PICTURES</i></span>
+    </div>
+    <div class="detail-body">
+      <p class="section-kicker" id="detail-kicker">CINOVA COLLECTION</p>
+      <h2 id="detail-title"></h2>
+      <div class="detail-meta" id="detail-meta"></div>
+      <p class="detail-description" id="detail-description"></p>
+      <div class="detail-actions">
+        <button class="primary-button" id="play-button">Watch now</button>
+        <button class="secondary-button" id="save-button">＋ My List</button>
+      </div>
+      <p class="license-note" id="license-note"></p>
+      <div class="episode-picker hidden" id="episode-picker">
+        <label for="season-select">Choose a season</label>
+        <select id="season-select"></select>
+        <div class="episode-list" id="episode-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL WATCH EXPERIENCE -->
+<div class="watch-screen hidden" id="player-modal">
+  <div class="watch-topbar">
+    <button class="watch-back" id="watch-back">← Back to CINOVA</button>
+    <span class="watch-brand">CINOVA</span>
+  </div>
+
+  <div class="watch-main">
+    <div class="watch-player-wrap">
+      <video id="film-player" controls playsinline preload="metadata"></video>
+    </div>
+
+    <div class="watch-information">
+      <div class="watch-type" id="watch-type">CINOVA COLLECTION</div>
+      <h1 id="watch-title">Now playing</h1>
+      <div class="watch-rating" id="watch-rating"></div>
+      <p id="watch-description"></p>
+      <p class="player-caption" id="player-caption"></p>
+    </div>
+
+    <section class="watch-episodes hidden" id="watch-episodes">
+      <div class="watch-section-heading">
+        <div>
+          <p class="section-kicker">CONTINUE THE STORY</p>
+          <h2>Episodes</h2>
+        </div>
+        <select id="watch-season-select" aria-label="Choose season"></select>
+      </div>
+      <div class="episode-list" id="watch-episode-list"></div>
+    </section>
+
+    <section class="watch-recommendations">
+      <p class="section-kicker">KEEP EXPLORING</p>
+      <h2>More to <em>discover.</em></h2>
+      <div class="movie-grid" id="watch-recommendations"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ACCOUNT -->
+<div class="modal-backdrop hidden" id="auth-modal">
+  <div class="auth-panel">
+    <button class="close-button" data-close="auth-modal" aria-label="Close">×</button>
+    <div class="auth-brand"><span class="brand-mark">C</span><span>CINOVA</span></div>
+    <p class="section-kicker" id="auth-kicker">YOUR PERSONAL CINEMA</p>
+    <h2 id="auth-title">Welcome <em>back.</em></h2>
+    <p class="auth-subtitle" id="auth-subtitle">Sign in to pick up where you left off.</p>
+    <form id="auth-form">
+      <label for="auth-email">Email address</label>
+      <input id="auth-email" type="email" required autocomplete="email">
+      <label for="auth-password">Password</label>
+      <input id="auth-password" type="password" required minlength="8" autocomplete="current-password">
+      <button class="primary-button auth-submit" type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch" id="auth-switch">New to CINOVA? <button id="switch-auth">Create an account</button></p>
+    <p class="form-message" id="auth-message"></p>
+    <button class="signout-button hidden" id="signout-button">Sign out</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
