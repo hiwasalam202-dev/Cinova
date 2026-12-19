@@ -1,6 +1,6 @@
 /* CINOVA frontend. Add your Supabase project URL and anon/publishable key below. */
-const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY';
+const SUPABASE_URL = 'https://krberzosbhhcgxhhuggg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_fmHUWTFYvtIH5715Xq3Ljg_FAVCIc2A';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
 const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
