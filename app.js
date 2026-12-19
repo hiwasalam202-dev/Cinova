@@ -1,4 +1,4 @@
-const SUPABASE_URL='https://krberzosbhhcgxhhuggg.supabase.co';
+const TMDB_API_KEY = '2acaed747f1435a683c6ba2f74fb0ca1’;const SUPABASE_URL='https://krberzosbhhcgxhhuggg.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_fmHUWTFYvtIH5715Xq3Ljg_FAVCIc2A';
 const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)||null;
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
