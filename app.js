@@ -458,6 +458,93 @@ async function loadDatabaseMovies() {
 }
 
 async function loadShows() {
+  const databaseShows = [];
+
+  if (db) {
+    try {
+      const { data, error } = await db.from('tv_shows')
+        .select('*')
+        .eq('published', true)
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      databaseShows.push(...(data || []));
+    } catch (e) {
+      console.error('Supabase series:', e);
+    }
+  }
+
+  if (!tmdbReady()) {
+    shows = databaseShows;
+    renderShows();
+    return;
+  }
+
+  try {
+    const [seriesData, animeData] = await Promise.all([
+      tmdb('/discover/tv', {
+        include_adult: 'false',
+        sort_by: 'popularity.desc',
+        page: '1'
+      }),
+      tmdb('/discover/tv', {
+        with_genres: '16',
+        with_original_language: 'ja',
+        sort_by: 'popularity.desc',
+        page: '1'
+      })
+    ]);
+
+    const mapShow = item => {
+      const date = item.first_air_date || '';
+
+      return {
+        id: `tmdb-${item.id}`,
+        tmdb_id: item.id,
+        title: item.name || item.original_name || 'Untitled',
+        description: item.overview || 'No description available.',
+        year: date ? date.slice(0, 4) : '—',
+        genre: (item.genre_ids || []).includes(16)
+          ? 'Animation'
+          : 'Series',
+        category: 'series',
+        rating: item.vote_average
+          ? Number(item.vote_average).toFixed(1)
+          : '',
+        poster_url: item.poster_path
+          ? TMDB_IMAGE + item.poster_path
+          : '',
+        backdrop_url: item.backdrop_path
+          ? TMDB_BACKDROP + item.backdrop_path
+          : '',
+        video_url: null,
+        source: 'tmdb'
+      };
+    };
+
+    const series = (seriesData.results || []).map(mapShow);
+    const anime = (animeData.results || []).map(item => ({
+      ...mapShow(item),
+      genre: 'Anime',
+      category: 'anime'
+    }));
+
+    const unique = new Map();
+
+    [...databaseShows, ...series, ...anime].forEach(item => {
+      unique.set(String(item.id), item);
+    });
+
+    shows = [...unique.values()];
+    renderShows();
+
+  } catch (e) {
+    console.error('TMDB series catalogue:', e);
+    shows = databaseShows;
+    renderShows();
+    toast('Some series could not load. Try again later.');
+  }
+}
   if (!db) return;
 
   try {
