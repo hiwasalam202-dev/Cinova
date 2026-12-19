@@ -1,6 +1,6 @@
 /* CINOVA — unified movie, series, anime and watchlist */
 
-const TMDB_API_KEY = 'PASTE_YOUR_NEW_TMDB_V3_KEY_HERE';
+const TMDB_API_KEY = '2acaed747f1435a683c6ba2f74fb0ca1';
 const SUPABASE_URL = 'https://krberzosbhhcgxhhuggg.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_fmHUWTFYvtIH5715Xq3Ljg_FAVCIc2A';
 
