@@ -80,9 +80,14 @@ function isTMDB(item) {
 }
 
 function poster(item) {
-  if (item.poster_url) {
-    return `background-image:linear-gradient(0deg,#000b,transparent 65%),url("${String(item.poster_url).replace(/"/g,'%22')}");background-size:cover;background-position:center;`;
+  const image = item.poster_url || item.backdrop_url;
+
+  if (image) {
+    return `background-image:linear-gradient(0deg,#000b,transparent 65%),url("${String(image).replace(/"/g,'%22')}");background-size:cover;background-position:center;`;
   }
+
+  return `background:${item.art || 'linear-gradient(145deg,#49383b,#202329)'}`;
+}
   return `background:${item.art || 'linear-gradient(145deg,#49383b,#202329)'}`;
 }
 
