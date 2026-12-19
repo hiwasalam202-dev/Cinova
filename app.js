@@ -612,7 +612,7 @@ function renderWatchRecommendations(currentItem, currentType) {
 
 async function loadWatchSeasons(show) {
   const select = $('watch-season-select');
-  const list = $('watch-episode-list');
+  const list = $('watch-episode');
 
   if (!select || !list || !db || !show) return;
 
